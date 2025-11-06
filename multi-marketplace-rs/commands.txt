@@ -1,0 +1,16 @@
+// MINT TOKEN
+cast send 0xBa46623aD94AB45850c4ecbA9555D26328917c3B "safeMint(address,uint256,string)" 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 9 "https://example.com/metadata/1.json" --rpc-url http://127.0.0.1:6751/anvil --private-key 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+
+
+// LIST TOKENS
+cartesi send "{"erc721_token_address": "0xBa46623aD94AB45850c4ecbA9555D26328917c3B", "purchase_token_address": "0xfbdb734ef6a23ad76863cba6f10d0c5cbbd8342c", "token_id": "9", "price": "100000000000000000000", "method": "list_token"}" 
+
+// TRANSFER TOKENS TO PURCHASING ACCOUNT
+cast send 0xFBdB734EF6a23aD76863CbA6f10d0C5CBBD8342C "transfer(address,uint256)" 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 402000000000000000000 --rpc-url http://127.0.0.1:6751/anvil --private-key 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+
+// DEPOSIT ERC20 TOKENS FROM PURCHASING ACCOUNT
+cartesi deposit --from 0x70997970C51812dc3A010C7d01b50e0d17dc79C8  
+
+// PURCHASE TOKEN USING SECOND ACCOUNT
+cartesi send --from 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 "{"token_address": "0xBa46623aD94AB45850c4ecbA9555D26328917c3B", "purchase_token_address": "0xfbdb734ef6a23ad76863cba6f10d0c5cbbd8342c", "token_id": "9", "method": "purchase_token"}"
+

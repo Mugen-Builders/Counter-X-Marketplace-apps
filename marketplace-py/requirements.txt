@@ -1,0 +1,4 @@
+requests==2.31.0
+eth-utils==1.10.0
+eth-abi==2.2.0
+setuptools>=65.5.0
